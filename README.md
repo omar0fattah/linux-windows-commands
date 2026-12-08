@@ -31,6 +31,7 @@
 11. [Power](#power)
 12. [Getting Help](#getting-help)
 13. [Handy Combos](#handy-combos)
+14. [tcpdump](#tcpdump-Command-Reference)
 
 > [!NOTE]
 > Linux commands are written for Bash on Kali/Debian. Windows commands are for **CMD**. Anything marked *(admin)* needs an elevated prompt on Windows or `sudo` on Linux.
@@ -290,6 +291,45 @@ taskkill /IM chrome.exe /F
 
 <div align="center">
 
+
+# tcpdump Command Reference
+
+| Command | Explanation |
+|---|---|
+| `tcpdump -i INTERFACE` | Captures packets on a specific network interface |
+| `tcpdump -w FILE` | Writes captured packets to a file |
+| `tcpdump -r FILE` | Reads captured packets from a file |
+| `tcpdump -c COUNT` | Captures a specific number of packets |
+| `tcpdump -n` | Don't resolve IP addresses |
+| `tcpdump -nn` | Don't resolve IP addresses and don't resolve protocol numbers |
+| `tcpdump -v` / `-vv` / `-vvv` | Verbose display; verbosity increases with more `v`s |
+| `tcpdump host IP` / `host HOSTNAME` | Filters packets by IP address or hostname |
+| `tcpdump src host IP` | Filters packets by a specific source host |
+| `tcpdump dst host IP` | Filters packets by a specific destination host |
+| `tcpdump port PORT_NUMBER` | Filters packets by port number |
+| `tcpdump src port PORT_NUMBER` | Filters packets by the specified source port |
+| `tcpdump dst port PORT_NUMBER` | Filters packets by the specified destination port |
+| `tcpdump PROTOCOL` | Filters packets by protocol (e.g. `ip`, `ip6`, `icmp`) |
+| `tcpdump -q` | Quick and quiet: brief packet information |
+| `tcpdump -e` | Include MAC addresses |
+| `tcpdump -A` | Print packets as ASCII encoding |
+| `tcpdump -xx` | Display packets in hexadecimal format |
+| `tcpdump -X` | Show packets in both hexadecimal and ASCII formats |
+
+## Examples
+
+- `tcpdump -i eth0 -c 50 -v` — captures and displays 50 packets by listening on `eth0` (wired Ethernet), verbosely
+- `tcpdump -i wlo1 -w data.pcap` — captures packets on `wlo1` (WiFi) and writes them to `data.pcap` until interrupted with CTRL-C
+- `tcpdump -i any -nn` — captures packets on all interfaces, displayed without domain name or protocol resolution
+- `tcpdump -i any tcp port 22` — listens on all interfaces and captures TCP packets on port 22 (SSH traffic)
+- `tcpdump -i wlo1 udp port 123` — listens on the WiFi interface and filters UDP traffic on port 123 (NTP)
+- `tcpdump -i eth0 host example.com and tcp port 443 -w https.pcap` — listens on `eth0`, filters HTTPS traffic to/from `example.com`, and writes it to a file
+
+
+
+
+
 *Found a mistake or want to add something? Open an issue or a pull request.*
 
 </div>
+
